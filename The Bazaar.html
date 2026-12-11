@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Bazaar – today’s offers from shops near you</title>
+<meta name="claude:search" content="The Bazaar is a hyper-local marketplace app for small-town markets. Buyers browse a live Today’s Offers feed, compare prices and see nearby shops on a map; shopkeepers set up a free shop profile and post offers in one click. Resembles a local deals feed or neighbourhood market directory.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#F2F4EE;--sf:#fff;--ink:#14211F;--mu:#5B6B67;--br:#0F5C54;--bi:#fff;--ac:#F2B705;--dl:#C2255C;--ln:#DDE3DC;--ok:#2B8A3E;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1715;--sf:#16231F;--ink:#EAF1EE;--mu:#93A7A1;--br:#3CC3AE;--bi:#06201B;--ln:#26362F;--dl:#FF6B9A;--ok:#69DB7C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1715;--sf:#16231F;--ink:#EAF1EE;--mu:#93A7A1;--br:#3CC3AE;--bi:#06201B;--ln:#26362F;--dl:#FF6B9A;--ok:#69DB7C;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "DM Sans",system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:"Bricolage Grotesque",Georgia,sans-serif;margin:0;letter-spacing:-.02em}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.awning{height:12px;background:repeating-linear-gradient(90deg,var(--br) 0 28px,var(--ac) 28px 56px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;flex-wrap:wrap}
+.brand{font-size:26px;font-weight:800;display:flex;align-items:center;gap:10px}
+.brand i{width:34px;height:34px;border-radius:10px;background:var(--br);color:var(--bi);display:grid;place-items:center;font-style:normal;font-size:20px}
+.seg{display:flex;background:var(--sf);border:1px solid var(--ln);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:8px 18px;border-radius:999px;font-weight:700;color:var(--mu)}
+.seg button[aria-pressed=true]{background:var(--br);color:var(--bi)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:8px 20px 40px;max-width:1280px;margin:auto}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.mapwrap{position:static!important;order:-1}}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;font-weight:800;margin:6px 0 4px}
+.sub{color:var(--mu);margin:0 0 16px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px}
+.field{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:13px;color:var(--mu)}
+.field input,.field select{border:1px solid var(--ln);background:var(--bg);border-radius:10px;padding:10px 12px;font-weight:500;color:var(--ink);font-size:15px}
+.search{width:100%;border:2px solid var(--br);border-radius:14px;padding:14px 16px;background:var(--sf);font-size:17px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1px solid var(--ln);background:var(--sf);border-radius:999px;padding:6px 14px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.row label{display:flex;align-items:center;gap:8px;font-weight:500}
+input[type=range]{accent-color:var(--br);width:150px}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;background:var(--br);color:var(--bi)}
+.btn.alt{background:var(--sf);color:var(--ink);border:1px solid var(--ln)}
+.btn.big{width:100%;padding:14px;font-size:16px}
+.offer{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px;margin-bottom:10px;cursor:pointer;transition:border-color .15s}
+.offer:hover{border-color:var(--br)}
+.thumb{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:26px;color:#fff}
+.offer h3{font-size:18px;line-height:1.2}
+.meta{color:var(--mu);font-size:13px}
+.price{text-align:right;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px;white-space:nowrap}
+.price s{display:block;font:400 13px "DM Sans",sans-serif;color:var(--mu)}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700;margin-right:4px}
+.off{background:var(--dl);color:#fff}.best{background:var(--ac);color:#14211F}.low{background:var(--ln);color:var(--ink)}
+.empty{text-align:center;color:var(--mu);padding:32px 12px;border:2px dashed var(--ln);border-radius:16px}
+.mapwrap{position:sticky;top:12px;align-self:start}
+#map{width:100%;aspect-ratio:1;border-radius:18px;border:1px solid var(--ln);display:block;background:#E3EBDD;touch-action:manipulation}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #map{background:#1A2A25}}
+.maphint{color:var(--mu);font-size:13px;margin:8px 4px}
+.sheet{position:fixed;inset:auto 0 0 0;max-width:560px;margin:auto;background:var(--sf);border:1px solid var(--ln);border-radius:22px 22px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 40px rgba(0,0,0,.25);max-height:80vh;overflow:auto;z-index:20;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
+.sheet[hidden]{display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;z-index:30;max-width:92vw}
+.toast[hidden]{display:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stock{display:flex;align-items:center;gap:6px}
+.stock button{width:30px;height:30px;border-radius:8px;border:1px solid var(--ln);background:var(--bg)}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px}
+.pill{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--ln)}
+</style>
+</head>
+<body>
+<div class="awning"></div>
+<header>
+  <div class="brand"><i>🧺</i>The Bazaar</div>
+  <div class="seg" role="group" aria-label="I am a">
+    <button id="rb" aria-pressed="true">I’m shopping</button>
+    <button id="rs" aria-pressed="false">I run a shop</button>
+  </div>
+</header>
+<main class="grid">
+  <section id="left"></section>
+  <aside class="mapwrap">
+    <svg id="map" viewBox="0 0 100 100" role="img" aria-label="Map of nearby shops"></svg>
+    <p class="maphint" id="hint"></p>
+  </aside>
+</main>
+<div class="sheet" id="sheet" hidden></div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+const CATS={Grocery:['#2F9E44','🥬'],Clothing:['#C2255C','👕'],Electronics:['#3B5BDB','📱'],Shoes:['#E8590C','👟'],Cosmetics:['#9C36B6','💄']};
+const KM=0.02, now=Date.now(), mins=m=>now-m*60000;
+const seed=[
+ {id:1,name:'Khan General Store',cat:'Grocery',x:42,y:46,phone:'9810000001',open:true,offers:[
+  {id:11,item:'Aashirvaad Atta 5 kg',price:245,mrp:285,stock:14,ts:mins(20)},
+  {id:12,item:'Fortune Oil 1 L',price:128,mrp:150,stock:30,ts:mins(95)}]},
+ {id:2,name:'Raunaq Cloth House',cat:'Clothing',x:58,y:38,phone:'9810000002',open:true,offers:[
+  {id:21,item:'Cotton Kurta (men)',price:499,mrp:899,stock:9,ts:mins(40)},
+  {id:22,item:'Winter Shawl',price:350,mrp:600,stock:5,ts:mins(200)}]},
+ {id:3,name:'Sharma Mobile Point',cat:'Electronics',x:35,y:62,phone:'9810000003',open:true,offers:[
+  {id:31,item:'Fast Charger 33W',price:349,mrp:599,stock:12,ts:mins(15)},
+  {id:32,item:'Earphones with mic',price:149,mrp:299,stock:2,ts:mins(300)}]},
+ {id:4,name:'Chawla Footwear',cat:'Shoes',x:64,y:60,phone:'9810000004',open:true,offers:[
+  {id:41,item:'Sports Shoes',price:799,mrp:1499,stock:7,ts:mins(60)},
+  {id:42,item:'Leather Chappal',price:299,mrp:450,stock:11,ts:mins(130)}]},
+ {id:5,name:'Glow Beauty Corner',cat:'Cosmetics',x:50,y:72,phone:'9810000005',open:true,offers:[
+  {id:51,item:'Face Wash 100 ml',price:89,mrp:140,stock:25,ts:mins(30)}]},
+ {id:6,name:'Mewat Kirana',cat:'Grocery',x:26,y:34,phone:'9810000006',open:true,offers:[
+  {id:61,item:'Aashirvaad Atta 5 kg',price:252,mrp:285,stock:6,ts:mins(70)},
+  {id:62,item:'Fortune Oil 1 L',price:135,mrp:150,stock:0,ts:mins(150)}]},
+ {id:7,name:'City Mobile Hub',cat:'Electronics',x:78,y:28,phone:'9810000007',open:false,offers:[
+  {id:71,item:'Fast Charger 33W',price:379,mrp:599,stock:8,ts:mins(500)}]},
+ {id:8,name:'Star Fashion',cat:'Clothing',x:80,y:76,phone:'9810000008',open:true,offers:[
+  {id:81,item:'Cotton Kurta (men)',price:549,mrp:899,stock:4,ts:mins(80)}]}
+];
+let S;
+try{S=JSON.parse(localStorage.getItem('bazaar-v1'))}catch(e){}
+S=S||{shops:seed,mine:null};
+const ui={role:'buyer',q:'',cat:'All',rad:1,alerts:true,me:{x:50,y:52},pend:null,sel:null};
+const save=()=>{try{localStorage.setItem('bazaar-v1',JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)*KM;
+const fmtD=k=>k<1?Math.round(k*1000)+' m':k.toFixed(1)+' km';
+const walk=k=>Math.max(1,Math.round(k*1000/80))+' min walk';
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<2?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const disc=o=>Math.round((1-o.price/o.mrp)*100);
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3200)}
+const mine=()=>S.shops.find(s=>s.id===S.mine);
+
+/* ranking: text match + discount + closeness */
+function results(){
+  const toks=ui.q.toLowerCase().split(/\s+/).filter(Boolean);
+  let out=[];
+  S.shops.forEach(sh=>{
+    const d=dist(sh,ui.me);
+    if(d>ui.rad||(ui.cat!=='All'&&sh.cat!==ui.cat))return;
+    sh.offers.forEach(o=>{
+      if(o.stock<=0)return;
+      const hay=(o.item+' '+sh.name+' '+sh.cat).toLowerCase();
+      if(toks.length&&!toks.every(t=>hay.includes(t)))return;
+      const sc=(toks.length?3:0)+disc(o)/25+(sh.open?1:0)+(ui.rad-d)/ui.rad*2;
+      out.push({o,sh,d,sc});
+    });
+  });
+  out.sort((a,b)=>b.sc-a.sc);
+  const low={};out.forEach(r=>{const k=r.o.item.toLowerCase();if(!(k in low)||r.o.price<low[k])low[k]=r.o.price});
+  const cnt={};out.forEach(r=>{const k=r.o.item.toLowerCase();cnt[k]=(cnt[k]||0)+1});
+  out.forEach(r=>{const k=r.o.item.toLowerCase();r.best=cnt[k]>1&&r.o.price===low[k]});
+  return out;
+}
+
+/* ---------- views ---------- */
+function setRole(r){
+  ui.role=r;ui.pend=null;
+  $('#rb').setAttribute('aria-pressed',r==='buyer');$('#rs').setAttribute('aria-pressed',r==='seller');
+  r==='buyer'?buyerView():sellerView();drawMap();
+}
+function buyerView(){
+  $('#left').innerHTML=`
+  <h1>What’s on sale near you today?</h1>
+  <p class="sub">Live offers from shops around the market. Check price and stock before you walk.</p>
+  <input class="search" id="q" type="search" placeholder="Search atta, charger, kurta…" value="${esc(ui.q)}" aria-label="Search offers">
+  <div class="chips" id="chips">${['All',...Object.keys(CATS)].map(c=>`<button class="chip" data-cat="${c}" aria-pressed="${ui.cat===c}">${c==='All'?'Everything':CATS[c][1]+' '+c}</button>`).join('')}</div>
+  <div class="row">
+    <label>Within <input type="range" id="rad" min="0.2" max="2" step="0.1" value="${ui.rad}"> <b id="radv">${ui.rad.toFixed(1)} km</b></label>
+    <label><input type="checkbox" id="al" ${ui.alerts?'checked':''}> Deal alerts</label>
+  </div>
+  <div id="feed"></div>`;
+  $('#q').oninput=e=>{ui.q=e.target.value;feed();drawMap()};
+  $('#chips').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;ui.cat=b.dataset.cat;
+    document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.cat===ui.cat));feed();drawMap()};
+  $('#rad').oninput=e=>{ui.rad=+e.target.value;$('#radv').textContent=ui.rad.toFixed(1)+' km';feed();drawMap()};
+  $('#al').onchange=e=>{ui.alerts=e.target.checked;toast(ui.alerts?'Deal alerts on':'Deal alerts off')};
+  feed();
+}
+function feed(){
+  const r=results();
+  $('#feed').innerHTML=(r.length?`<p class="meta"><span class="live"></span>${r.length} live offer${r.length>1?'s':''} within ${ui.rad.toFixed(1)} km, best matches first</p>`:'')+
+  (r.length?r.map(({o,sh,d,best})=>`
+  <article class="card offer" data-shop="${sh.id}" tabindex="0">
+    <div class="thumb" style="background:${CATS[sh.cat][0]}">${CATS[sh.cat][1]}</div>
+    <div><h3>${esc(o.item)}</h3>
+      <div class="meta">${esc(sh.name)} · ${fmtD(d)} · ${walk(d)}</div>
+      <div style="margin-top:4px"><span class="tag off">${disc(o)}% off</span>${best?'<span class="tag best">Best price</span>':''}${o.stock<=3?`<span class="tag low">Only ${o.stock} left</span>`:''}${sh.open?'':'<span class="tag low">Closed now</span>'}<span class="meta">${ago(o.ts)}</span></div></div>
+    <div class="price">₹${o.price}<s>₹${o.mrp}</s></div>
+  </article>`).join(''):`<div class="empty"><b>No offers match yet.</b><br>Widen the distance, pick another category, or move yourself by tapping the map.</div>`);
+}
+function sellerView(){
+  const m=mine();
+  if(!m){
+    $('#left').innerHTML=`<h1>Put your shop on the map. Free.</h1>
+    <p class="sub">Set up in under a minute. Customers nearby will see your offers the moment you post them.</p>
+    <form class="card" id="setup" style="display:grid;gap:12px" onsubmit="return false">
+      <label class="field">Shop name<input id="sn" placeholder="e.g. Khan General Store" maxlength="40"></label>
+      <div class="two"><label class="field">Category<select id="sc">${Object.keys(CATS).map(c=>`<option>${c}</option>`).join('')}</select></label>
+      <label class="field">Phone / WhatsApp<input id="sp" inputmode="numeric" placeholder="10-digit number" maxlength="10"></label></div>
+      <p class="meta" id="loc">Tap the map to place your shop.</p>
+      <button class="btn big" id="mk">Create my shop</button></form>`;
+    $('#mk').onclick=()=>{
+      const n=$('#sn').value.trim(),p=$('#sp').value.trim();
+      if(!n)return toast('Add your shop name first');
+      if(!/^\d{10}$/.test(p))return toast('Enter a 10-digit phone number');
+      if(!ui.pend)return toast('Tap the map to place your shop');
+      const id=Date.now();S.shops.push({id,name:n,cat:$('#sc').value,x:ui.pend.x,y:ui.pend.y,phone:p,open:true,offers:[]});
+      S.mine=id;ui.pend=null;save();toast('Your shop is live');sellerView();drawMap()};
+    return;
+  }
+  $('#left').innerHTML=`<h1>${esc(m.name)}</h1>
+  <p class="sub"><span class="pill">${CATS[m.cat][1]} ${m.cat}</span> <button class="pill" id="tg" style="background:var(--sf)">${m.open?'● Open now · tap to close':'○ Closed · tap to open'}</button></p>
+  <form class="card" style="display:grid;gap:12px;margin-bottom:16px" onsubmit="return false">
+    <h2 style="font-size:20px">Post an offer</h2>
+    <label class="field">Product<input id="oi" placeholder="e.g. Sports Shoes" maxlength="40"></label>
+    <div class="two"><label class="field">Offer price (₹)<input id="op" type="number" inputmode="numeric" min="1"></label>
+    <label class="field">Original price (₹)<input id="om" type="number" inputmode="numeric" min="1"></label></div>
+    <label class="field">Units in stock<input id="os" type="number" inputmode="numeric" min="1" value="10"></label>
+    <button class="btn big" id="po">Post offer</button></form>
+  <h2 style="font-size:20px;margin-bottom:10px">Your live offers</h2><div id="mo"></div>`;
+  $('#tg').onclick=()=>{m.open=!m.open;save();sellerView();drawMap()};
+  $('#po').onclick=()=>{
+    const item=$('#oi').value.trim(),price=+$('#op').value,mrp=+$('#om').value,stock=+$('#os').value;
+    if(!item||!price||!mrp)return toast('Fill in product and both prices');
+    if(price>=mrp)return toast('Offer price must be below the original price');
+    m.offers.unshift({id:Date.now(),item,price,mrp,stock:Math.max(1,stock),ts:Date.now()});save();
+    const d=dist(m,ui.me);
+    toast(ui.alerts&&d<=ui.rad?`Posted. Shoppers within ${fmtD(d)} get a deal alert`:'Posted. Shoppers nearby can see it now');
+    sellerView();drawMap()};
+  myOffers();
+}
+function myOffers(){
+  const m=mine();
+  $('#mo').innerHTML=m.offers.length?m.offers.map(o=>`
+  <div class="card offer" style="grid-template-columns:1fr auto;cursor:default">
+    <div><h3>${esc(o.item)}</h3><div class="meta">₹${o.price} <s>₹${o.mrp}</s> · ${disc(o)}% off · ${ago(o.ts)}</div></div>
+    <div style="display:grid;gap:6px;justify-items:end">
+      <div class="stock"><button data-st="${o.id}" data-d="-1" aria-label="One less">−</button><b>${o.stock}</b><button data-st="${o.id}" data-d="1" aria-label="One more">+</button></div>
+      <button class="pill" data-rm="${o.id}" style="background:var(--sf);color:var(--dl)">Remove</button></div>
+  </div>`).join(''):`<div class="empty">No offers yet. Post your first one above and it shows up for nearby shoppers straight away.</div>`;
+}
+
+/* ---------- map ---------- */
+function drawMap(){
+  const lay=[[0,0],[0,1],[0,2],[1,0],[1,2],[2,0],[2,1],[2,2]];
+  let h=`<rect width="100" height="100" fill="none"/>
+  <g stroke="var(--ln)" stroke-width="3" opacity=".9"><path d="M0 28H100M0 66H100M30 0V100M70 0V100" fill="none"/></g>
+  <g stroke="#fff" stroke-width="1" opacity=".5"><path d="M0 28H100M0 66H100M30 0V100M70 0V100" stroke-dasharray="2 2"/></g>
+  <text x="3" y="26" font-size="3" fill="var(--mu)">Main Bazaar Road</text>`;
+  if(ui.role==='buyer'){
+    h+=`<circle cx="${ui.me.x}" cy="${ui.me.y}" r="${ui.rad/KM}" fill="var(--br)" fill-opacity=".1" stroke="var(--br)" stroke-width=".5" stroke-dasharray="2 1.5"/>`;
+  }
+  const vis=results();const inR=new Set(vis.map(v=>v.sh.id));
+  S.shops.forEach(sh=>{
+    const c=CATS[sh.cat][0],me=sh.id===S.mine&&ui.role==='seller';
+    const dim=ui.role==='buyer'&&!inR.has(sh.id);
+    const n=sh.offers.filter(o=>o.stock>0).length;
+    h+=`<g data-shop="${sh.id}" style="cursor:pointer" opacity="${dim?.3:1}" tabindex="0" role="button" aria-label="${esc(sh.name)}">
+      <circle cx="${sh.x}" cy="${sh.y}" r="${me?5.5:4.2}" fill="${c}" stroke="${me?'var(--ac)':'#fff'}" stroke-width="${me?1.4:.9}"/>
+      <text x="${sh.x}" y="${sh.y+1.4}" text-anchor="middle" font-size="4">${CATS[sh.cat][1]}</text>
+      ${n?`<circle cx="${sh.x+3.6}" cy="${sh.y-3.6}" r="2.2" fill="var(--dl)"/><text x="${sh.x+3.6}" y="${sh.y-2.6}" text-anchor="middle" font-size="2.8" font-weight="700" fill="#fff">${n}</text>`:''}
+      <text x="${sh.x}" y="${sh.y+8.6}" text-anchor="middle" font-size="2.7" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width=".8">${esc(sh.name.length>16?sh.name.slice(0,15)+'…':sh.name)}</text></g>`;
+  });
+  if(ui.role==='buyer')h+=`<g pointer-events="none"><circle cx="${ui.me.x}" cy="${ui.me.y}" r="3.4" fill="#1C7ED6" opacity=".25"/><circle cx="${ui.me.x}" cy="${ui.me.y}" r="1.7" fill="#1C7ED6" stroke="#fff" stroke-width=".7"/><text x="${ui.me.x}" y="${ui.me.y-4}" text-anchor="middle" font-size="2.8" font-weight="700" fill="#1C7ED6" paint-order="stroke" stroke="var(--bg)" stroke-width=".8">You</text></g>`;
+  if(ui.pend)h+=`<g pointer-events="none"><circle cx="${ui.pend.x}" cy="${ui.pend.y}" r="4" fill="var(--ac)" stroke="#14211F" stroke-width=".8"/><text x="${ui.pend.x}" y="${ui.pend.y+1.4}" text-anchor="middle" font-size="4">🏪</text></g>`;
+  $('#map').innerHTML=h;
+  $('#hint').textContent=ui.role==='buyer'?'Tap an empty spot to move yourself. Tap a pin to see the shop. Red badges count live offers.':(mine()?'Your shop is the pin with the gold ring.':'Tap the map where your shop is.');
+}
+$('#map').addEventListener('click',e=>{
+  const g=e.target.closest('[data-shop]');
+  if(g)return openShop(+g.dataset.shop);
+  const r=$('#map').getBoundingClientRect();
+  const p={x:Math.round((e.clientX-r.left)/r.width*100),y:Math.round((e.clientY-r.top)/r.height*100)};
+  if(ui.role==='buyer'){ui.me=p;feed();drawMap()}
+  else if(!mine()){ui.pend=p;const l=$('#loc');if(l)l.textContent='Shop placed. Tap again to adjust.';drawMap()}
+});
+
+/* ---------- shop sheet ---------- */
+function openShop(id){
+  const sh=S.shops.find(s=>s.id===id);if(!sh)return;ui.sel=id;
+  const d=dist(sh,ui.me),c=CATS[sh.cat];
+  $('#sheet').innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;align-items:start">
+    <div><h2 style="font-size:24px">${esc(sh.name)}</h2>
+    <div class="meta">${c[1]} ${sh.cat} · ${fmtD(d)} from you · ${walk(d)} · ${sh.open?'<b style="color:var(--ok)">Open now</b>':'Closed now'}</div></div>
+    <button class="btn alt" id="cl" aria-label="Close">Close</button></div>
+    <div style="margin:14px 0">${sh.offers.length?sh.offers.map(o=>`
+      <div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--ln)">
+        <div><b>${esc(o.item)}</b><div class="meta">${o.stock>0?(o.stock<=3?`Only ${o.stock} left`:`${o.stock} in stock`):'<b style="color:var(--dl)">Out of stock</b>'} · ${ago(o.ts)}</div></div>
+        <div class="price" style="font-size:18px">₹${o.price}<s>₹${o.mrp}</s></div></div>`).join(''):'<div class="empty">No offers posted yet.</div>'}</div>
+    <div class="two"><a class="btn" style="text-align:center;text-decoration:none" href="tel:+91${sh.phone}">Call shop</a>
+    <a class="btn alt" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/91${sh.phone}?text=${encodeURIComponent('Hi, I saw your offers on The Bazaar. Is it still available?')}">WhatsApp</a></div>`;
+  $('#sheet').hidden=false;$('#cl').focus();
+  $('#cl').onclick=()=>$('#sheet').hidden=true;
+}
+
+/* ---------- global events ---------- */
+$('#left').addEventListener('click',e=>{
+  const card=e.target.closest('.offer[data-shop]');if(card)return openShop(+card.dataset.shop);
+  const st=e.target.closest('[data-st]');
+  if(st){const o=mine().offers.find(x=>x.id==st.dataset.st);o.stock=Math.max(0,o.stock+ +st.dataset.d);save();myOffers();drawMap();if(o.stock===0)toast('Out of stock: hidden from shoppers');return}
+  const rm=e.target.closest('[data-rm]');
+  if(rm){const m=mine();m.offers=m.offers.filter(x=>x.id!=rm.dataset.rm);save();myOffers();drawMap();toast('Offer removed')}
+});
+$('#left').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.offer[data-shop]'))openShop(+e.target.dataset.shop)});
+$('#map').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('[data-shop]'))openShop(+e.target.closest('[data-shop]').dataset.shop)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').hidden=true});
+$('#rb').onclick=()=>setRole('buyer');$('#rs').onclick=()=>setRole('seller');
+setRole('buyer');
+</script>
+</body>
+</html>
